@@ -1,4 +1,4 @@
-# EKIO Bar Plot
+# EKIO bar plot
 
 Professional bar plot with smart aesthetic detection.
 

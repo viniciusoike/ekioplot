@@ -1,4 +1,4 @@
-# EKIO Area Plot
+# EKIO area plot
 
 Professional area plot with smart aesthetic detection. Supports stacked
 and filled (proportional) area charts.

@@ -1,25 +1,11 @@
-# Palette Gallery
+# Palettes
 
-Every palette `ekioplot` ships, at full size. Colors are read from the
-package registry, which is generated from `inst/ekio-palettes.yaml` —
-the source of truth for the brand.
-
-Each chip is labelled with its hex code, drawn in black or white by
-[`ekio_text_on()`](https://viniciusoike.github.io/ekioplot/reference/ekio_text_on.md),
-the same WCAG contrast helper the palette swatches use.
-
-The brand scales are generated from one OKLCH specification: a shared
-lightness spine anchored on the brand navy, a shared chroma arc, and a
-hue path per family. A given shade therefore carries the same visual
-weight in every family. The scientific palettes are not EKIO color —
-they come from matplotlib and from Okabe & Ito, and `inst/COPYRIGHTS`
-carries the notices.
+Every palette `ekioplot` ships, at full size.
 
 ## All colors
 
-Every color in one searchable table. Click a hex to copy it; expand a
-palette to see its colors, or click its **copy** button to take the
-whole thing as an R vector.
+Click a hex to copy it, or **copy** to take a whole palette as an R
+vector.
 
 ## Accent
 
@@ -230,6 +216,8 @@ The brand scales, light to dark. Position `i` is shade `i * 100`, so
 `ekio_pal("blue")["700"]` is the primary blue. These work as discrete
 palettes for ordered categories and as the ramp behind
 [`scale_color_ekio_c()`](https://viniciusoike.github.io/ekioplot/reference/scale_color_ekio_c.md).
+All families share one lightness spine anchored on the brand navy, so a
+given shade carries the same visual weight in every family.
 
 `blue`9 colors
 
@@ -482,7 +470,8 @@ graphics balanced while preserving clear separation from the pivot.
 
 Established palettes included for accessibility and continuity with
 published work: `okabe_ito` is colorblind-safe, and the three matplotlib
-ramps are perceptually uniform.
+ramps are perceptually uniform. They come from matplotlib and from Okabe
+& Ito, and `inst/COPYRIGHTS` carries their notices.
 
 `okabe_ito`8 colors
 

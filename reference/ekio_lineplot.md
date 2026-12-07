@@ -1,4 +1,4 @@
-# EKIO Line Plot
+# EKIO line plot
 
 Professional line plot with smart aesthetic detection.
 

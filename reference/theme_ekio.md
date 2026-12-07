@@ -1,4 +1,4 @@
-# Apply EKIO Theme to ggplot2 Plots
+# Apply the EKIO theme to ggplot2 plots
 
 A minimal, professional theme for EKIO visualizations built on
 [`ggplot2::theme_minimal()`](https://ggplot2.tidyverse.org/reference/ggtheme.html).

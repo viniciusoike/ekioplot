@@ -2,10 +2,8 @@
 
 ## Themes
 
-Apply EKIO visual identity to plots
-
 - [`theme_ekio()`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio.md)
-  : Apply EKIO Theme to ggplot2 Plots
+  : Apply the EKIO theme to ggplot2 plots
 - [`theme_patchwork()`](https://viniciusoike.github.io/ekioplot/reference/theme_patchwork.md)
   : Theme for patchwork annotations
 - [`ekio_surface()`](https://viniciusoike.github.io/ekioplot/reference/ekio_surface.md)
@@ -20,44 +18,40 @@ scale_colour_ekio_d).
 - [`scale_color_ekio_d()`](https://viniciusoike.github.io/ekioplot/reference/scale_color_ekio_d.md)
   [`scale_colour_ekio_d()`](https://viniciusoike.github.io/ekioplot/reference/scale_color_ekio_d.md)
   [`scale_fill_ekio_d()`](https://viniciusoike.github.io/ekioplot/reference/scale_color_ekio_d.md)
-  : Discrete Color Scale
+  : Discrete color scale
 - [`scale_color_ekio_c()`](https://viniciusoike.github.io/ekioplot/reference/scale_color_ekio_c.md)
   [`scale_colour_ekio_c()`](https://viniciusoike.github.io/ekioplot/reference/scale_color_ekio_c.md)
   [`scale_fill_ekio_c()`](https://viniciusoike.github.io/ekioplot/reference/scale_color_ekio_c.md)
-  : Continuous Color Scale
+  : Continuous color scale
 
 ## Palettes
 
-Access and explore color palettes
-
 - [`ekio_pal()`](https://viniciusoike.github.io/ekioplot/reference/ekio_pal.md)
-  : Get Color Palette
+  : Get a color palette
 - [`list_ekio_palettes()`](https://viniciusoike.github.io/ekioplot/reference/list_ekio_palettes.md)
-  : List Available Palettes
+  : List available palettes
 
 ## Accessibility
 
 WCAG contrast helpers for readable text on colored fills
 
 - [`ekio_contrast()`](https://viniciusoike.github.io/ekioplot/reference/ekio_contrast.md)
-  : WCAG Contrast Ratio Between Two Colors
+  : WCAG contrast ratio between two colors
 - [`ekio_text_on()`](https://viniciusoike.github.io/ekioplot/reference/ekio_text_on.md)
-  : Pick a Readable Text Color for a Background
+  : Pick a readable text color for a background
 
-## Recipe Functions
-
-High-level chart builders with smart defaults
+## Recipe functions
 
 - [`ekio_histogram()`](https://viniciusoike.github.io/ekioplot/reference/ekio_histogram.md)
-  : EKIO Histogram
+  : EKIO histogram
 - [`ekio_lineplot()`](https://viniciusoike.github.io/ekioplot/reference/ekio_lineplot.md)
-  : EKIO Line Plot
+  : EKIO line plot
 - [`ekio_scatterplot()`](https://viniciusoike.github.io/ekioplot/reference/ekio_scatterplot.md)
-  : EKIO Scatter Plot
+  : EKIO scatter plot
 - [`ekio_barplot()`](https://viniciusoike.github.io/ekioplot/reference/ekio_barplot.md)
-  : EKIO Bar Plot
+  : EKIO bar plot
 - [`ekio_areaplot()`](https://viniciusoike.github.io/ekioplot/reference/ekio_areaplot.md)
-  : EKIO Area Plot
+  : EKIO area plot
 
 ## Datasets
 

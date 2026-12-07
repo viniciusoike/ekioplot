@@ -1,4 +1,4 @@
-# Pick a Readable Text Color for a Background
+# Pick a readable text color for a background
 
 Returns the text color (dark or light) with the higher WCAG contrast
 ratio against each background color. Useful for labels placed on colored

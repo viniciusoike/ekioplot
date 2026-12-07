@@ -1,4 +1,4 @@
-# Discrete Color Scale
+# Discrete color scale
 
 Apply qualitative palettes to discrete/categorical data.
 

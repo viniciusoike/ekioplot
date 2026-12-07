@@ -1,13 +1,11 @@
 # Gallery
 
-Charts built with `ekioplot` for EKIO’s data visualization work. Click a
-chart to open it at full size.
+Charts built with `ekioplot` for EKIO’s data visualization work.
 
 ## EKIO-viz
 
-[EKIO-viz](https://github.com/viniciusoike/ekio-viz) collects standalone
-charts on the Brazilian economy, cities, and society. Each chart has its
-R script in the repository.
+EKIO-viz collects standalone charts on the Brazilian economy, cities,
+and society.
 
 ### Real estate
 
@@ -135,8 +133,7 @@ runoff.](../gallery/ekio-viz/18-election-sp-2022.png)](https://viniciusoike.gith
 ## EKIO Insights
 
 [EKIO Insights](https://ekio.io/insights/) publishes short analyses, in
-Portuguese, on real estate, the economy, and demographics. Click a chart
-to read its post.
+Portuguese, on real estate, the economy, and demographics.
 
 ←
 

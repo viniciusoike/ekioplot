@@ -1,4 +1,4 @@
-# WCAG Contrast Ratio Between Two Colors
+# WCAG contrast ratio between two colors
 
 Computes the contrast ratio between foreground and background colors as
 defined by WCAG 2.1. Ratios range from 1 (no contrast) to 21 (black on

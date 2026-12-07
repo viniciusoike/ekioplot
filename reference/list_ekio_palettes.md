@@ -1,4 +1,4 @@
-# List Available Palettes
+# List available palettes
 
 Returns names of all available palettes, optionally filtered by type.
 

@@ -1,4 +1,4 @@
-# EKIO Scatter Plot
+# EKIO scatter plot
 
 Professional scatter plot with smart aesthetic detection.
 

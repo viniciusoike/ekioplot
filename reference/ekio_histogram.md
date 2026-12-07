@@ -1,4 +1,4 @@
-# EKIO Histogram
+# EKIO histogram
 
 Professional histogram with smart aesthetic detection.
 

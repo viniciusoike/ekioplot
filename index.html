@@ -43,8 +43,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/getting-started.html">Getting Started with ekioplot</a></li>
-    <li><a class="dropdown-item" href="articles/palettes.html">Palette Gallery</a></li>
+<li><a class="dropdown-item" href="articles/getting-started.html">Getting started with ekioplot</a></li>
+    <li><a class="dropdown-item" href="articles/palettes.html">Palettes</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="articles/index.html">More articles...</a></li>
   </ul>
@@ -66,8 +66,9 @@
   </ul>
 </li>
       <li class="nav-item">
-        <a class="external-link nav-link" href="https://ekio.io" aria-label="Developed by EKIO">
-          <img src="ekio-badge-developed-by.svg" height="22" alt="Developed by EKIO" class="d-inline-block align-text-middle"></a>
+        <a class="external-link nav-link ekio-credit" href="https://ekio.io">
+          <span>developed by</span>
+          <img src="ekio-badge.svg" height="22" alt="EKIO"></a>
       </li>
     </ul>
 </div>
@@ -83,9 +84,6 @@
 </div>
 <!-- badges: start -->
 
-<div class="section level2">
-<h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
-</h2>
 <p><code>ekioplot</code> implements EKIO’s visual identity system for data visualization in R.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://viniciusoike.github.io/ekioplot/">ekioplot</a></span><span class="op">)</span></span>
@@ -103,7 +101,6 @@
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="reference/theme_ekio.html">theme_ekio</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-hero.png" width="100%" alt="Scatter plot of fuel economy against weight for the mtcars data, points coloured by cylinder count with the full palette, drawn in theme_ekio()."></p>
-</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -159,13 +156,13 @@
 <div class="section level2">
 <h2 id="recipe-functions">Recipe functions<a class="anchor" aria-label="anchor" href="#recipe-functions"></a>
 </h2>
-<p>High-level builders create complete, publication-ready plots with smart defaults.</p>
+<p>Recipe functions build a full chart in one call.</p>
 <p><img src="reference/figures/README-recipes.png" width="100%" alt="Four panels showing ekio_scatterplot(), ekio_barplot(), ekio_lineplot() and ekio_areaplot(), each labelled with the function that drew it."></p>
 </div>
 <div class="section level2">
 <h2 id="see-more">See more<a class="anchor" aria-label="anchor" href="#see-more"></a>
 </h2>
-<p>See <code><a href="articles/getting-started.html">vignette("getting-started", package = "ekioplot")</a></code>, the <a href="https://viniciusoike.github.io/ekioplot/articles/palettes.html">palette gallery</a>, and the package website at <a href="https://viniciusoike.github.io/ekioplot/" class="uri">https://viniciusoike.github.io/ekioplot/</a>.</p>
+<p>See <code><a href="articles/getting-started.html">vignette("getting-started", package = "ekioplot")</a></code> and the <a href="https://viniciusoike.github.io/ekioplot/articles/palettes.html">palette gallery</a>.</p>
 <hr>
 </div>
 </div>

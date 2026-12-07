@@ -1,4 +1,4 @@
-# Getting Started with ekioplot
+# Getting started with ekioplot
 
 ``` r
 
@@ -6,7 +6,7 @@ library(ekioplot)
 library(ggplot2)
 ```
 
-## EKIO Theme
+## EKIO theme
 
 [`theme_ekio()`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio.md)
 applies EKIO’s visual identity to any ggplot2 plot. It builds on
@@ -59,7 +59,7 @@ ggplot(mtcars, aes(wt, mpg)) +
 
 ![](getting-started_files/figure-html/theme-surfaces-1.png)
 
-## Color Palettes
+## Color palettes
 
 ekioplot ships 28 palettes across seven groups. Use
 [`list_ekio_palettes()`](https://viniciusoike.github.io/ekioplot/reference/list_ekio_palettes.md)
@@ -138,7 +138,7 @@ ekio_pal("full")
 
 ![](getting-started_files/figure-html/show-palette-1.png)
 
-## Scale Functions
+## Scale functions
 
 ekioplot provides ggplot2 scales for both discrete and continuous data.
 
@@ -175,7 +175,7 @@ Fill variants are available as
 and
 [`scale_fill_ekio_c()`](https://viniciusoike.github.io/ekioplot/reference/scale_color_ekio_c.md).
 
-## Recipe Functions
+## Recipe functions
 
 Recipe functions are high-level wrappers that create complete,
 publication-ready plots with smart defaults.
@@ -238,7 +238,7 @@ ekio_histogram(mtcars, mpg, fill = "coral")
 
 ![](getting-started_files/figure-html/recipe-static-color-1.png)
 
-## Brand Scales
+## Brand scales
 
 Every brand color is reached through
 [`ekio_pal()`](https://viniciusoike.github.io/ekioplot/reference/ekio_pal.md).

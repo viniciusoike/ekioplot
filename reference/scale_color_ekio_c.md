@@ -1,4 +1,4 @@
-# Continuous Color Scale
+# Continuous color scale
 
 Apply sequential, diverging or academy palettes to continuous/numeric
 data.

@@ -1,7 +1,5 @@
 # ekioplot
 
-## Overview
-
 `ekioplot` implements EKIO’s visual identity system for data
 visualization in R.
 
@@ -122,8 +120,7 @@ scale_fill_ekio_c("purple_orange")
 
 ## Recipe functions
 
-High-level builders create complete, publication-ready plots with smart
-defaults.
+Recipe functions build a full chart in one call.
 
 ![Four panels showing ekio_scatterplot(), ekio_barplot(),
 ekio_lineplot() and ekio_areaplot(), each labelled with the function
@@ -132,9 +129,8 @@ that drew it.](reference/figures/README-recipes.png)
 ## See more
 
 See
-[`vignette("getting-started", package = "ekioplot")`](https://viniciusoike.github.io/ekioplot/articles/getting-started.md),
-the [palette
-gallery](https://viniciusoike.github.io/ekioplot/articles/palettes.html),
-and the package website at <https://viniciusoike.github.io/ekioplot/>.
+[`vignette("getting-started", package = "ekioplot")`](https://viniciusoike.github.io/ekioplot/articles/getting-started.md)
+and the [palette
+gallery](https://viniciusoike.github.io/ekioplot/articles/palettes.html).
 
 ------------------------------------------------------------------------
