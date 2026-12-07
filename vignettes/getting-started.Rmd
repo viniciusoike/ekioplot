@@ -1,8 +1,8 @@
 ---
-title: "Getting Started with ekioplot"
+title: "Getting started with ekioplot"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting Started with ekioplot}
+  %\VignetteIndexEntry{Getting started with ekioplot}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -24,7 +24,7 @@ library(ekioplot)
 library(ggplot2)
 ```
 
-## EKIO Theme
+## EKIO theme
 
 `theme_ekio()` applies EKIO's visual identity to any ggplot2 plot. It builds
 on `theme_minimal()` with curated typography, spacing, and color choices.
@@ -63,7 +63,7 @@ ggplot(mtcars, aes(wt, mpg)) +
   theme_ekio(background = "#F6F7F8")
 ```
 
-## Color Palettes
+## Color palettes
 
 ekioplot ships `r length(unlist(list_ekio_palettes()))` palettes across seven
 groups. Use `list_ekio_palettes()` to explore them:
@@ -103,7 +103,7 @@ color. `gold` remains a fixed three-color named palette.
 ekio_pal("full")
 ```
 
-## Scale Functions
+## Scale functions
 
 ekioplot provides ggplot2 scales for both discrete and continuous data.
 
@@ -132,7 +132,7 @@ ggplot(mtcars, aes(wt, mpg, color = hp)) +
 Fill variants are available as `scale_fill_ekio_d()` and
 `scale_fill_ekio_c()`.
 
-## Recipe Functions
+## Recipe functions
 
 Recipe functions are high-level wrappers that create complete,
 publication-ready plots with smart defaults.
@@ -179,7 +179,7 @@ Recipe functions automatically detect whether the color/fill argument is:
 ekio_histogram(mtcars, mpg, fill = "coral")
 ```
 
-## Brand Scales
+## Brand scales
 
 Every brand color is reached through `ekio_pal()`. The brand scales —
 `"blue"`, `"gray"`, `"stone"`, `"teal"`, `"green"`, `"orange"`, `"red"`, and

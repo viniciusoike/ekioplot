@@ -2,7 +2,7 @@
 % Please edit documentation in R/colors.R
 \name{list_ekio_palettes}
 \alias{list_ekio_palettes}
-\title{List Available Palettes}
+\title{List available palettes}
 \usage{
 list_ekio_palettes(type = "all")
 }

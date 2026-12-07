@@ -1,4 +1,4 @@
-#' Apply EKIO Theme to ggplot2 Plots
+#' Apply the EKIO theme to ggplot2 plots
 #'
 #' A minimal, professional theme for EKIO visualizations built on
 #' [theme_minimal()].

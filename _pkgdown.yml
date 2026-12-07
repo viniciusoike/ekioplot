@@ -58,7 +58,6 @@ footer:
 
 reference:
   - title: Themes
-    desc: Apply EKIO visual identity to plots
     contents:
       - theme_ekio
       - theme_patchwork
@@ -74,7 +73,6 @@ reference:
       - scale_color_ekio_c
 
   - title: Palettes
-    desc: Access and explore color palettes
     contents:
       - ekio_pal
       - list_ekio_palettes
@@ -85,8 +83,7 @@ reference:
       - ekio_contrast
       - ekio_text_on
 
-  - title: Recipe Functions
-    desc: High-level chart builders with smart defaults
+  - title: Recipe functions
     contents:
       - ekio_histogram
       - ekio_lineplot

@@ -2,7 +2,7 @@
 % Please edit documentation in R/recipes.R
 \name{ekio_scatterplot}
 \alias{ekio_scatterplot}
-\title{EKIO Scatter Plot}
+\title{EKIO scatter plot}
 \usage{
 ekio_scatterplot(
   data,

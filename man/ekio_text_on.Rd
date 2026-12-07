@@ -2,7 +2,7 @@
 % Please edit documentation in R/accessibility.R
 \name{ekio_text_on}
 \alias{ekio_text_on}
-\title{Pick a Readable Text Color for a Background}
+\title{Pick a readable text color for a background}
 \usage{
 ekio_text_on(background, dark = "black", light = "white")
 }

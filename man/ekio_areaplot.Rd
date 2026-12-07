@@ -2,7 +2,7 @@
 % Please edit documentation in R/recipes.R
 \name{ekio_areaplot}
 \alias{ekio_areaplot}
-\title{EKIO Area Plot}
+\title{EKIO area plot}
 \usage{
 ekio_areaplot(
   data,

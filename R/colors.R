@@ -115,7 +115,7 @@
 
 # ---- Palette Function ----
 
-#' Get Color Palette
+#' Get a color palette
 #'
 #' Returns colors for data visualization and EKIO identity work. Includes EKIO
 #' brand scales, accent and categorical palettes, the `ekio_brand` identity
@@ -335,7 +335,7 @@ as.character.ekio_palette <- function(x, ...) {
 
 # ---- Palette Listing ----
 
-#' List Available Palettes
+#' List available palettes
 #'
 #' Returns names of all available palettes, optionally filtered by type.
 #'

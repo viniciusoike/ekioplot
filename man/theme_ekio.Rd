@@ -2,7 +2,7 @@
 % Please edit documentation in R/theme.R
 \name{theme_ekio}
 \alias{theme_ekio}
-\title{Apply EKIO Theme to ggplot2 Plots}
+\title{Apply the EKIO theme to ggplot2 plots}
 \usage{
 theme_ekio(
   base_size = 11,

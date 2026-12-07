@@ -2,7 +2,7 @@
 % Please edit documentation in R/recipes.R
 \name{ekio_histogram}
 \alias{ekio_histogram}
-\title{EKIO Histogram}
+\title{EKIO histogram}
 \usage{
 ekio_histogram(
   data,

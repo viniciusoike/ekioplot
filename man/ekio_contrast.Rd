@@ -2,7 +2,7 @@
 % Please edit documentation in R/accessibility.R
 \name{ekio_contrast}
 \alias{ekio_contrast}
-\title{WCAG Contrast Ratio Between Two Colors}
+\title{WCAG contrast ratio between two colors}
 \usage{
 ekio_contrast(color, background = "white")
 }
