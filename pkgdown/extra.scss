@@ -99,8 +99,34 @@ h2 {
   border-bottom: 1px solid var(--ekio-rule);
 }
 
+// pkgdown pads the header so its rule meets the hexagon's lower corners,
+// which reads as a line through the logo. Center the title on the logo and
+// drop the rule; the first h2 below draws its own.
 .page-header {
-  border-bottom: 2px solid var(--ekio-accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 0;
+  border-bottom: none;
+
+  h1 {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  img.logo {
+    flex: none;
+    float: none;
+    order: 2;
+    margin-left: auto;
+  }
+
+  // Source links, article authors and dates go on their own row
+  > :not(h1):not(.logo) {
+    flex-basis: 100%;
+    order: 3;
+  }
 }
 
 /* content ----------------------------------------------------------------- */
