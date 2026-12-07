@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# ekioplot <img src="man/figures/logo.png" align="right" height="139" alt="" />
+# ekioplot <img src="man/figures/logo.png" align="right" height="120" alt="" />
 
 <!-- badges: start -->
 [![CRAN version](https://www.r-pkg.org/badges/version/ekioplot?color=white)](https://cran.r-project.org/package=ekioplot)
@@ -21,8 +21,6 @@ knitr::opts_chunk$set(
 [![R-universe](https://viniciusoike.r-universe.dev/badges/ekioplot)](https://viniciusoike.r-universe.dev/ekioplot)
 [![R-CMD-check](https://github.com/viniciusoike/ekioplot/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/viniciusoike/ekioplot/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
-
-## Overview
 
 `ekioplot` implements EKIO's visual identity system for data visualization in
 R.
@@ -128,15 +126,13 @@ scale_fill_ekio_c("purple_orange")
 
 ## Recipe functions
 
-High-level builders create complete, publication-ready plots with smart
-defaults.
+Recipe functions build a full chart in one call.
 
 <img src="man/figures/README-recipes.png" width="100%" alt="Four panels showing ekio_scatterplot(), ekio_barplot(), ekio_lineplot() and ekio_areaplot(), each labelled with the function that drew it." />
 
 ## See more
 
-See `vignette("getting-started", package = "ekioplot")`, the
-[palette gallery](https://viniciusoike.github.io/ekioplot/articles/palettes.html),
-and the package website at <https://viniciusoike.github.io/ekioplot/>.
+See `vignette("getting-started", package = "ekioplot")` and the
+[palette gallery](https://viniciusoike.github.io/ekioplot/articles/palettes.html).
 
 ---

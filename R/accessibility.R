@@ -8,7 +8,7 @@
 
 # ---- Contrast Ratio ----
 
-#' WCAG Contrast Ratio Between Two Colors
+#' WCAG contrast ratio between two colors
 #'
 #' Computes the contrast ratio between foreground and background colors as
 #' defined by WCAG 2.1. Ratios range from 1 (no contrast) to 21
@@ -41,7 +41,7 @@ ekio_contrast <- function(color, background = "white") {
 
 # ---- Text Color Picker ----
 
-#' Pick a Readable Text Color for a Background
+#' Pick a readable text color for a background
 #'
 #' Returns the text color (dark or light) with the higher WCAG contrast
 #' ratio against each background color. Useful for labels placed on colored

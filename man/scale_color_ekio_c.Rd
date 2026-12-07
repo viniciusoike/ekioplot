@@ -4,7 +4,7 @@
 \alias{scale_color_ekio_c}
 \alias{scale_colour_ekio_c}
 \alias{scale_fill_ekio_c}
-\title{Continuous Color Scale}
+\title{Continuous color scale}
 \usage{
 scale_color_ekio_c(palette = "blue", reverse = FALSE, ...)
 

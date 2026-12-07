@@ -2,7 +2,7 @@
 % Please edit documentation in R/colors.R
 \name{ekio_pal}
 \alias{ekio_pal}
-\title{Get Color Palette}
+\title{Get a color palette}
 \source{
 The brand scales are generated from one OKLCH specification in
 \code{data-raw/build-ramps.R}: a shared lightness spine anchored on the brand

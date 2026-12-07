@@ -2,7 +2,7 @@
 % Please edit documentation in R/recipes.R
 \name{ekio_barplot}
 \alias{ekio_barplot}
-\title{EKIO Bar Plot}
+\title{EKIO bar plot}
 \usage{
 ekio_barplot(
   data,

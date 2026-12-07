@@ -192,7 +192,7 @@
 
 # ---- Recipe Functions ----
 
-#' EKIO Histogram
+#' EKIO histogram
 #'
 #' Professional histogram with smart aesthetic detection.
 #'
@@ -278,7 +278,7 @@ ekio_histogram <- function(
     theme_ekio(grid = "y")
 }
 
-#' EKIO Line Plot
+#' EKIO line plot
 #'
 #' Professional line plot with smart aesthetic detection.
 #'
@@ -345,7 +345,7 @@ ekio_lineplot <- function(
     theme_ekio(grid = "y", ticks = "x")
 }
 
-#' EKIO Scatter Plot
+#' EKIO scatter plot
 #'
 #' Professional scatter plot with smart aesthetic detection.
 #'
@@ -441,7 +441,7 @@ ekio_scatterplot <- function(
     theme_ekio(grid = "xy", ticks = "xy")
 }
 
-#' EKIO Bar Plot
+#' EKIO bar plot
 #'
 #' Professional bar plot with smart aesthetic detection.
 #'
@@ -513,7 +513,7 @@ ekio_barplot <- function(
     theme_ekio(grid = "y", ticks = "x")
 }
 
-#' EKIO Area Plot
+#' EKIO area plot
 #'
 #' Professional area plot with smart aesthetic detection. Supports stacked
 #' and filled (proportional) area charts.

@@ -19,8 +19,11 @@
   --ekio-muted: #ABAEB3; // gray.300
 
   // Brand-side dark mode: links, code and borders lift off the navy page
+  // Bootstrap builds link colors from the -rgb variables, so set both
   --bs-link-color: #82B5DA; // blue.300
+  --bs-link-color-rgb: 130, 181, 218;
   --bs-link-hover-color: #B0D6F0; // blue.200
+  --bs-link-hover-color-rgb: 176, 214, 240;
   --bs-primary: #5194C8; // blue.400
   --bs-primary-rgb: 81, 148, 200;
   --bs-code-color: #7BBBBD; // teal.300
@@ -54,6 +57,16 @@
 .navbar-brand {
   font-weight: 600;
   letter-spacing: 0.01em;
+}
+
+// "developed by" is live text beside the EKIO mark: baked into the SVG it
+// shrank to about 5px at navbar height
+.navbar .ekio-credit {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .navbar .navbar-toggler-icon {
@@ -91,6 +104,19 @@ h2,
 h3,
 .page-header h1 {
   letter-spacing: -0.01em;
+}
+
+// On phones Bootstrap's h1 shrinks below h2, flattening the hierarchy
+@include media-breakpoint-down(sm) {
+  h2 { font-size: 1.4rem; }
+  h3 { font-size: 1.15rem; }
+}
+
+// pkgdown hyphenates body text, which splits URLs and short words on phones
+main p,
+main li,
+main dd {
+  hyphens: manual;
 }
 
 // Rule under section headings, echoing the axis line in theme_ekio()
@@ -137,6 +163,24 @@ pre {
   background-color: #F2F3F5; // gray.100
 }
 
+// Dark code in brand tints (300/200 shades) in place of arrow-dark's salmon,
+// cyan and lime. pkgdown appends the dark highlight theme after this file,
+// hence the :root bump. Unhighlighted blocks, like the BibTeX on the authors
+// page, otherwise keep the light-mode teal.
+:root[data-bs-theme="dark"] {
+  pre,
+  pre code { color: #CED0D4; } // gray.200
+
+  pre code span {
+    &.fu, &.at { color: #82B5DA; } // blue.300
+    &.kw, &.cf, &.ot { color: #B0D6F0; } // blue.200
+    &.st, &.ch, &.ss, &.vs, &.bu { color: #8DBC9A; } // green.300
+    &.dv, &.fl, &.bn, &.dt, &.cn { color: #E19D6A; } // orange.300
+    &.im, &.va, &.ex { color: #7BBBBD; } // teal.300
+    &.co, &.an, &.in, &.do, &.cv, &.wa, &.op, &.sc { color: #ABAEB3; } // gray.300
+  }
+}
+
 blockquote {
   padding-left: 1rem;
   border-left: 3px solid var(--ekio-orange);
@@ -156,19 +200,11 @@ table thead th {
 }
 
 // Figures are rendered on a light background, so in dark mode they get an
-// offwhite card and are softened until hovered - the same trick pkgdown
-// applies to plots inside <pre>. Logos and remote badges are left alone.
+// offwhite card. Logos and remote badges are left alone.
 [data-bs-theme="dark"] main img:not(.logo):not([src^="http"]) {
   background-color: var(--ekio-surface);
   padding: 0.5rem;
   border-radius: 3px;
-  opacity: 0.85;
-  transition: opacity 250ms ease-in-out;
-
-  &:hover,
-  &:focus {
-    opacity: 1;
-  }
 }
 
 /* reference index --------------------------------------------------------- */

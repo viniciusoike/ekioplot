@@ -2,7 +2,7 @@
 % Please edit documentation in R/recipes.R
 \name{ekio_lineplot}
 \alias{ekio_lineplot}
-\title{EKIO Line Plot}
+\title{EKIO line plot}
 \usage{
 ekio_lineplot(
   data,

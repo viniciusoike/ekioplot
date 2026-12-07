@@ -1,5 +1,5 @@
 ---
-title: "Palette Gallery"
+title: "Palettes"
 ---
 
 ```{r, include = FALSE}
@@ -17,18 +17,7 @@ library(ekioplot)
 library(reactable)
 ```
 
-Every palette `ekioplot` ships, at full size. Colors are read from the package
-registry, which is generated from `inst/ekio-palettes.yaml` — the source of
-truth for the brand.
-
-Each chip is labelled with its hex code, drawn in black or white by
-`ekio_text_on()`, the same WCAG contrast helper the palette swatches use.
-
-The brand scales are generated from one OKLCH specification: a shared
-lightness spine anchored on the brand navy, a shared chroma arc, and a hue
-path per family. A given shade therefore carries the same visual weight in
-every family. The scientific palettes are not EKIO color — they come from
-matplotlib and from Okabe & Ito, and `inst/COPYRIGHTS` carries the notices.
+Every palette `ekioplot` ships, at full size.
 
 ```{r swatch-helpers}
 palette_names <- unlist(list_ekio_palettes(), use.names = FALSE)
@@ -81,9 +70,7 @@ gallery <- function(type) {
 
 ## All colors
 
-Every color in one searchable table. Click a hex to copy it; expand a palette
-to see its colors, or click its **copy** button to take the whole thing as an R
-vector.
+Click a hex to copy it, or **copy** to take a whole palette as an R vector.
 
 ```{r copy-helpers, results = "asis"}
 # Palettes are handed to the page as JSON so the click handlers can look one up
@@ -202,7 +189,12 @@ reactable(
     highlightColor = "rgba(var(--bs-primary-rgb), 0.07)",
     cellPadding = "6px 8px",
     style = list(fontSize = "0.875rem"),
-    searchInputStyle = list(width = "100%")
+    searchInputStyle = list(
+      width = "100%",
+      backgroundColor = "transparent",
+      color = "inherit",
+      borderColor = "var(--ekio-rule)"
+    )
   )
 )
 ```
@@ -261,7 +253,9 @@ gallery("academy")
 
 The brand scales, light to dark. Position `i` is shade `i * 100`, so
 `ekio_pal("blue")["700"]` is the primary blue. These work as discrete palettes
-for ordered categories and as the ramp behind `scale_color_ekio_c()`.
+for ordered categories and as the ramp behind `scale_color_ekio_c()`. All
+families share one lightness spine anchored on the brand navy, so a given
+shade carries the same visual weight in every family.
 
 ```{r sequential, results = "asis"}
 gallery("sequential")
@@ -282,7 +276,8 @@ gallery("diverging")
 
 Established palettes included for accessibility and continuity with published
 work: `okabe_ito` is colorblind-safe, and the three matplotlib ramps are
-perceptually uniform.
+perceptually uniform. They come from matplotlib and from Okabe & Ito, and
+`inst/COPYRIGHTS` carries their notices.
 
 ```{r scientific, results = "asis"}
 gallery("scientific")

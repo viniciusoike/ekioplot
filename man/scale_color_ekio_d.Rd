@@ -4,7 +4,7 @@
 \alias{scale_color_ekio_d}
 \alias{scale_colour_ekio_d}
 \alias{scale_fill_ekio_d}
-\title{Discrete Color Scale}
+\title{Discrete color scale}
 \usage{
 scale_color_ekio_d(palette = "full", reverse = FALSE, ...)
 

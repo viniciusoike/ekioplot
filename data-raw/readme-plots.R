@@ -165,7 +165,9 @@ ek_areaplot <- ekio_areaplot(
     plot.title = element_text(family = "Fira Code", face = "bold", size = 14)
   )
 
-recipes <- (ek_scatterplot | ek_barplot) / (ek_lineplot | ek_areaplot)
+recipes <- (ek_scatterplot | ek_barplot) /
+  (ek_lineplot | ek_areaplot) +
+  plot_annotation(theme = theme_patchwork())
 
 save_fig(recipes, "README-recipes.png", width = 9, height = 6.5)
 

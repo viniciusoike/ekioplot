@@ -49,8 +49,7 @@ insights <- function(file) paste0("../gallery/insights/", file, ".png")
 post <- function(slug) paste0("https://ekio.io/insights/posts/", slug, "/")
 ```
 
-Charts built with `ekioplot` for EKIO's data visualization work. Click a chart
-to open it at full size.
+Charts built with `ekioplot` for EKIO's data visualization work.
 
 ## EKIO-viz
 
@@ -116,8 +115,7 @@ slider("Society and politics charts from EKIO-viz", tibble::tribble(
 ## EKIO Insights
 
 [EKIO Insights](https://ekio.io/insights/) publishes short analyses, in
-Portuguese, on real estate, the economy, and demographics. Click a chart to
-read its post.
+Portuguese, on real estate, the economy, and demographics.
 
 ```{r}
 slider("Charts from EKIO Insights posts", tibble::tribble(
