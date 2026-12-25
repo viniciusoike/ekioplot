@@ -1,8 +1,12 @@
-# ekioplot 1.1.2
+# ekioplot 1.2.0
 
 ## Breaking changes
 
-* Diverging palettes now stop at the lighter shade 600 and use more gradual intermediate steps for better balance in filled graphics. `purple_orange` replaces `blue_orange`, while `blue_red`, `teal_orange`, and `purple_green` retain their names with the lighter construction.
+* Diverging palettes now stop at shade 600 instead of 800 and use more gradual
+  steps, so their ends are lighter in filled graphics.
+
+* `purple_orange` replaces the `blue_orange` diverging palette. The old name
+  still works in this release: it returns `purple_orange` with a warning.
 
 * `theme_ekio(background = "offwhite")` now draws on `#FBFBF6`, the warm white
   unohana-iro, rather than `#FEFEFE`. The old value sat within dE2000 0.2 of
@@ -16,7 +20,11 @@
 
 ## New features
 
-* Added `theme_ekio_patchwork()` to style patchwork's outer background and annotations with the plot-level settings from `theme_ekio()`.
+* Added `theme_ekio_patchwork()` to style patchwork's outer background and
+  annotations with the plot-level settings from `theme_ekio()`.
+
+* Added the named `ekio_brand` palette for EKIO identity assets, with five
+  Hokusai-derived colors plus white and black.
 
 * Added the `academy` palette group with `yoro_blue` and `yoro_green`, two
   five-step ramps for EKIO Academy tutorials and books. They come from
@@ -51,6 +59,9 @@
 * Added `ekio_surface()`, which resolves a brand surface name or hex code to a
   single hex code, taking the same vocabulary as `theme_ekio(background = )`.
 
+* Added the `brazil_population_forecast` dataset with Brazilian population
+  projections by five-year age group from 2025 to 2100.
+
 ## Bug fixes
 
 * Discrete scales and recipes now draw missing groups in `"grey50"`, as ggplot2
@@ -81,22 +92,12 @@
 * `?theme_ekio` documents the font fallback, the font options, and how to save
   PDF files.
 
-* Added the `brazil_population_forecast` dataset with Brazilian population
-  projections by five-year age group from 2025 to 2100.
-
 * Subsetting a palette now drops its names, so
   `c(ekio_pal("blue")["700"], ekio_pal("orange")["500"])` returns an unnamed
   vector that `ggplot2::scale_color_manual()` accepts. `scale_*_manual()`
   matches a named vector against the data levels, and shade numbers are never
   those levels, so hand-built palettes previously needed `unname()`. Whole
   palettes keep their names, and `ekio_pal("blue")["700"]` still resolves.
-
-# ekioplot 1.1.1
-
-## New features
-
-* Added the named `ekio_brand` palette for EKIO identity assets, with five
-  Hokusai-derived colors plus white and black.
 
 # ekioplot 1.1.0
 
