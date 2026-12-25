@@ -335,6 +335,14 @@ test_that("recipes treat a color held in a variable as a static color", {
   expect_equal(fills(embraced("orange")), "orange")
 })
 
+test_that("a literal NA draws hollow marks without a legend", {
+  dat <- data.frame(x = c("a", "b"), y = 1:2)
+  p <- ekio_barplot(dat, x, y, fill = NA)
+
+  expect_true(all(is.na(ggplot2::layer_data(p)$fill)))
+  expect_null(p$mapping$fill)
+})
+
 test_that("a data column wins over a color variable of the same name", {
   dat <- data.frame(x = "a", y = 1, shade = "red")
   shade <- "orange"

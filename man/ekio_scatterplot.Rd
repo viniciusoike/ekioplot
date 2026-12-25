@@ -29,8 +29,8 @@ ekio_scatterplot(
 
 \item{y}{Y-axis variable (supports data-masking)}
 
-\item{color}{Color aesthetic. A color string or a variable. A continuous
-variable warns and uses a sequential ramp.}
+\item{color}{Color aesthetic. A color string, an object that holds one, or a
+variable. A continuous variable warns and uses a sequential ramp.}
 
 \item{size}{Size aesthetic (optional variable)}
 
