@@ -23,9 +23,9 @@ ekio_histogram(
 
 \item{x}{Variable to plot (supports data-masking)}
 
-\item{fill}{Fill aesthetic. A color string or a discrete variable. NULL uses
-EKIO blue. A continuous variable is an error: bin it or wrap it in
-\code{factor()}.}
+\item{fill}{Fill aesthetic. A color string, an object that holds one, or a
+discrete variable. NULL uses EKIO blue. A continuous variable is an error:
+bin it or wrap it in \code{factor()}.}
 
 \item{palette}{Character. Palette name for variable mappings.}
 

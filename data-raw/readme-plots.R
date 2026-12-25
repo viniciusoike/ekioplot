@@ -167,7 +167,7 @@ ek_areaplot <- ekio_areaplot(
 
 recipes <- (ek_scatterplot | ek_barplot) /
   (ek_lineplot | ek_areaplot) +
-  plot_annotation(theme = theme_patchwork())
+  plot_annotation(theme = theme_ekio_patchwork())
 
 save_fig(recipes, "README-recipes.png", width = 9, height = 6.5)
 

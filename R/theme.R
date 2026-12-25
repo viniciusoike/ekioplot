@@ -16,15 +16,24 @@
 #'   `"y"`, `"xy"`, or `"none"`. This is independent of `grid`.
 #' @param background Character. Plot and panel background: `"offwhite"`
 #'   (default, `#FBFBF6`, a warm white), `"white"` (`#FFFFFF`), `"cold"`
-#'   (`#F6F7F8`), or `"transparent"`. A hex code such as `"#F0EAD6"` is also
-#'   accepted, though only the named surfaces are checked for contrast
-#'   against the brand scales.
+#'   (`#F6F7F8`), `"card"` (`#FFFFFC`, for plots inside dashboard cards), or
+#'   `"transparent"`. A hex code such as `"#F0EAD6"` is also accepted, though
+#'   only the named surfaces are checked for contrast against the brand scales.
 #' @importFrom ggplot2 theme_minimal theme %+replace% element_blank element_line
 #'   element_rect element_text margin rel theme_sub_plot theme_sub_panel
 #'   theme_sub_axis theme_sub_axis_x theme_sub_axis_y theme_sub_legend
 #'   theme_sub_strip
 #' @param ... Additional arguments passed to [ggplot2::theme_minimal()].
 #' @return A ggplot2 theme object
+#'
+#' @section Fonts:
+#' Without Lora or Lato installed, the theme falls back to the `"serif"` and
+#' `"sans"` families. Set the options `ekioplot.font_title` and
+#' `ekioplot.font_text` to change the default families for a session.
+#'
+#' The default PDF device cannot draw installed fonts such as Lora and fails
+#' with "invalid font type". Save PDF files with
+#' `ggplot2::ggsave("plot.pdf", device = cairo_pdf)`.
 #' @seealso [ekio_surface()]
 #' @export
 #'
@@ -105,7 +114,8 @@ theme_ekio <- function(
   theme_minimal(
     base_size = base_size,
     base_family = font_text,
-    paper = bg,
+    # Default geom fills mix ink with paper, so paper must be a real color
+    paper = if (is.na(bg)) .ekio("basic", "white") else bg,
     ...
   ) %+replace%
     theme_sub_plot(
@@ -183,15 +193,15 @@ theme_ekio <- function(
 # as an alias for the surface theme_ekio() used to offer under that name; it
 # is the one background whose shade 500 misses WCAG AA, so it stays out of
 # the documented set.
-.theme_backgrounds <- c("offwhite", "white", "cold", "transparent")
+.theme_backgrounds <- c("offwhite", "white", "cold", "card", "transparent")
 
 #' Brand surfaces
 #'
 #' Resolve an EKIO brand surface name to a hex code. `ekio_surface()` takes the
 #' same vocabulary as `theme_ekio(background = )`: `"offwhite"` (`#FBFBF6`),
-#' `"white"` (`#FFFFFF`) and `"cold"` (`#F6F7F8`). A hex code such as
-#' `"#F0EAD6"` is passed through unchanged, and `"transparent"` returns
-#' `NA_character_` so [ggplot2::element_rect()] draws nothing.
+#' `"white"` (`#FFFFFF`), `"cold"` (`#F6F7F8`) and `"card"` (`#FFFFFC`). A hex
+#' code such as `"#F0EAD6"` is passed through unchanged, and `"transparent"`
+#' returns `NA_character_` so [ggplot2::element_rect()] draws nothing.
 #'
 #' @param surface Character. A brand surface name or a hex code.
 #' @param arg,call The argument name and the calling environment used to build
@@ -226,6 +236,7 @@ ekio_surface <- function(
     offwhite = .ekio("basic", "offwhite"),
     white = .ekio("basic", "white"),
     cold = .ekio("basic", "cold"),
+    card = .ekio("basic", "card"),
     gray = .ekio("gray", 100),
     transparent = NA_character_,
     cli_abort(
@@ -250,6 +261,11 @@ detect_font <- function(font_name, fallback_chain = "sans") {
 
   rlang::try_fetch(
     {
+      # Every graphics device maps the generic families, so no lookup is needed
+      if (font_name %in% c("sans", "serif", "mono")) {
+        return(font_name)
+      }
+
       # Check both registered (bundled) and system-installed fonts
       available_fonts <- unique(c(
         systemfonts::registry_fonts()$family,

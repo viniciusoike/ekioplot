@@ -25,8 +25,9 @@ ekio_lineplot(
 
 \item{y}{Y-axis variable (supports data-masking)}
 
-\item{color}{Color aesthetic. A color string or a discrete variable. A
-continuous variable is an error: bin it or wrap it in \code{factor()}.}
+\item{color}{Color aesthetic. A color string, an object that holds one, or a
+discrete variable. A continuous variable is an error: bin it or wrap it in
+\code{factor()}.}
 
 \item{palette}{Character. Palette name for variable mappings.}
 

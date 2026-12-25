@@ -8,6 +8,7 @@
 #'   See [ekio_pal()] for options.
 #' @param reverse Logical. If TRUE, reverses the palette order.
 #' @param ... Additional arguments passed to [ggplot2::discrete_scale()]
+#' @param na.value Color for missing values (default: "grey50").
 #'
 #' @return A ggplot2 scale object
 #' @export
@@ -19,10 +20,16 @@
 #' ggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +
 #'   geom_point(size = 3) +
 #'   scale_color_ekio_d()
-scale_color_ekio_d <- function(palette = "full", reverse = FALSE, ...) {
+scale_color_ekio_d <- function(
+  palette = "full",
+  reverse = FALSE,
+  ...,
+  na.value = "grey50"
+) {
   ggplot2::discrete_scale(
     aesthetics = "colour",
-    palette = function(n) as.character(ekio_pal(palette, n, reverse)),
+    palette = function(n) .discrete_palette(palette, n, reverse),
+    na.value = na.value,
     ...
   )
 }
@@ -33,10 +40,16 @@ scale_colour_ekio_d <- scale_color_ekio_d
 
 #' @rdname scale_color_ekio_d
 #' @export
-scale_fill_ekio_d <- function(palette = "full", reverse = FALSE, ...) {
+scale_fill_ekio_d <- function(
+  palette = "full",
+  reverse = FALSE,
+  ...,
+  na.value = "grey50"
+) {
   ggplot2::discrete_scale(
     aesthetics = "fill",
-    palette = function(n) as.character(ekio_pal(palette, n, reverse)),
+    palette = function(n) .discrete_palette(palette, n, reverse),
+    na.value = na.value,
     ...
   )
 }
@@ -90,6 +103,15 @@ scale_fill_ekio_c <- function(palette = "blue", reverse = FALSE, ...) {
 }
 
 # ---- Internal Helpers ----
+
+# ekio_pal() needs at least two colors for an accent palette, but a scale may
+# meet a single group. That group is the main series, so it takes the accent.
+.discrete_palette <- function(palette, n, reverse = FALSE) {
+  if (n < 2 && all(palette %in% .variable_accent_palettes)) {
+    return(as.character(ekio_pal(palette, 2))[seq_len(n)])
+  }
+  return(as.character(ekio_pal(palette, n, reverse)))
+}
 
 .continuous_palette <- function(palette) {
   seq_pals <- .ekio_palettes$sequential

@@ -24,3 +24,8 @@ test_that("ekio_surface validates its input", {
   expect_error(ekio_surface("#GGGGGG"), "must be one of")
   expect_error(ekio_surface(c("white", "cold")), "single string")
 })
+
+test_that("card is a named surface for plots and tables on dashboard cards", {
+  expect_equal(ekio_surface("card"), "#FFFFFC")
+  expect_equal(theme_ekio(background = "card")$plot.background$fill, "#FFFFFC")
+})

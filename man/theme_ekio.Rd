@@ -35,9 +35,9 @@ Can be one of 'plot' or 'panel'.}
 
 \item{background}{Character. Plot and panel background: \code{"offwhite"}
 (default, \verb{#FBFBF6}, a warm white), \code{"white"} (\verb{#FFFFFF}), \code{"cold"}
-(\verb{#F6F7F8}), or \code{"transparent"}. A hex code such as \code{"#F0EAD6"} is also
-accepted, though only the named surfaces are checked for contrast
-against the brand scales.}
+(\verb{#F6F7F8}), \code{"card"} (\verb{#FFFFFC}, for plots inside dashboard cards), or
+\code{"transparent"}. A hex code such as \code{"#F0EAD6"} is also accepted, though
+only the named surfaces are checked for contrast against the brand scales.}
 
 \item{...}{Additional arguments passed to \code{\link[ggplot2:ggtheme]{ggplot2::theme_minimal()}}.}
 }
@@ -48,6 +48,17 @@ A ggplot2 theme object
 A minimal, professional theme for EKIO visualizations built on
 \code{\link[ggplot2:ggtheme]{ggplot2::theme_minimal()}}.
 }
+\section{Fonts}{
+
+Without Lora or Lato installed, the theme falls back to the \code{"serif"} and
+\code{"sans"} families. Set the options \code{ekioplot.font_title} and
+\code{ekioplot.font_text} to change the default families for a session.
+
+The default PDF device cannot draw installed fonts such as Lora and fails
+with "invalid font type". Save PDF files with
+\code{ggplot2::ggsave("plot.pdf", device = cairo_pdf)}.
+}
+
 \examples{
 ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) +
   ggplot2::geom_point() +

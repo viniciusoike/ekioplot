@@ -98,3 +98,27 @@ test_that("British spelling aliases work", {
 test_that("invalid continuous palette name errors", {
   expect_error(scale_color_ekio_c("nonexistent"))
 })
+
+test_that("discrete scales draw missing groups in a visible color", {
+  dat <- data.frame(x = 1:2, g = c("u", NA))
+  p <- ggplot2::ggplot(dat, ggplot2::aes(x, x, color = g, fill = g)) +
+    ggplot2::geom_point(shape = 21)
+
+  drawn <- ggplot2::layer_data(p + scale_color_ekio_d() + scale_fill_ekio_d())
+  expect_false(anyNA(drawn$colour))
+  expect_false(anyNA(drawn$fill))
+
+  custom <- ggplot2::layer_data(p + scale_fill_ekio_d(na.value = "#FF0000"))
+  expect_equal(custom$fill[2], "#FF0000")
+})
+
+test_that("accent palettes give a single group the accent color", {
+  dat <- data.frame(x = 1:2, g = "only")
+  p <- ggplot2::ggplot(dat, ggplot2::aes(x, x, color = g)) +
+    ggplot2::geom_point()
+
+  for (palette in c("accent_blue", "accent_orange")) {
+    drawn <- ggplot2::layer_data(p + scale_color_ekio_d(palette))
+    expect_equal(unique(drawn$colour), as.character(ekio_pal(palette))[1])
+  }
+})

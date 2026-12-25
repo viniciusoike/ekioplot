@@ -60,7 +60,7 @@ reference:
   - title: Themes
     contents:
       - theme_ekio
-      - theme_patchwork
+      - theme_ekio_patchwork
       - ekio_surface
 
   - title: Scales

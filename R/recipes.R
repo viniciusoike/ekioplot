@@ -56,6 +56,14 @@
         )
       }
     )
+    # A color held in a variable is as static as a literal one. An expression
+    # that touches the data stays a mapping, even if its values are colors.
+    # NA is how ggplot2 users ask for hollow marks.
+    uses_data <- any(all.vars(expr) %in% c(names(data), ".data"))
+    is_color <- .is_valid_color(values) || rlang::is_na(values)
+    if (!uses_data && is_color) {
+      return(list(type = "static_color", value = as.character(values)))
+    }
     is_continuous <- is.numeric(values) && !is.factor(values)
   }
 
@@ -198,9 +206,9 @@
 #'
 #' @param data A data frame
 #' @param x Variable to plot (supports data-masking)
-#' @param fill Fill aesthetic. A color string or a discrete variable. NULL uses
-#'   EKIO blue. A continuous variable is an error: bin it or wrap it in
-#'   `factor()`.
+#' @param fill Fill aesthetic. A color string, an object that holds one, or a
+#'   discrete variable. NULL uses EKIO blue. A continuous variable is an error:
+#'   bin it or wrap it in `factor()`.
 #' @param palette Character. Palette name for variable mappings.
 #' @param bins Binning method: "sturges", "FD", "scott", or numeric.
 #' @param binwidth Width of bins (overrides bins if specified)
@@ -246,6 +254,7 @@ ekio_histogram <- function(
 
   # Bin calculation
   x_values <- stats::na.omit(rlang::eval_tidy(x_var, data))
+  x_values <- x_values[!is.infinite(x_values)]
   if (is.null(binwidth)) {
     n_bins <- switch(
       as.character(bins),
@@ -285,8 +294,9 @@ ekio_histogram <- function(
 #' @param data A data frame
 #' @param x X-axis variable (supports data-masking)
 #' @param y Y-axis variable (supports data-masking)
-#' @param color Color aesthetic. A color string or a discrete variable. A
-#'   continuous variable is an error: bin it or wrap it in `factor()`.
+#' @param color Color aesthetic. A color string, an object that holds one, or a
+#'   discrete variable. A continuous variable is an error: bin it or wrap it in
+#'   `factor()`.
 #' @param palette Character. Palette name for variable mappings.
 #' @param add_zero Logical. Add horizontal line at y=0 (default: FALSE)
 #' @param line_width Line thickness (default: 0.8)
@@ -352,8 +362,8 @@ ekio_lineplot <- function(
 #' @param data A data frame
 #' @param x X-axis variable (supports data-masking)
 #' @param y Y-axis variable (supports data-masking)
-#' @param color Color aesthetic. A color string or a variable. A continuous
-#'   variable warns and uses a sequential ramp.
+#' @param color Color aesthetic. A color string, an object that holds one, or a
+#'   variable. A continuous variable warns and uses a sequential ramp.
 #' @param size Size aesthetic (optional variable)
 #' @param palette Character. Palette name for variable mappings.
 #' @param add_zero Logical. Add horizontal line at y=0 (default: FALSE)
@@ -448,8 +458,9 @@ ekio_scatterplot <- function(
 #' @param data A data frame
 #' @param x X-axis variable (supports data-masking)
 #' @param y Y-axis variable (supports data-masking)
-#' @param fill Fill aesthetic. A color string or a discrete variable. A
-#'   continuous variable is an error: bin it or wrap it in `factor()`.
+#' @param fill Fill aesthetic. A color string, an object that holds one, or a
+#'   discrete variable. A continuous variable is an error: bin it or wrap it in
+#'   `factor()`.
 #' @param palette Character. Palette name for variable mappings.
 #' @param horizontal Logical. Create horizontal bar plot (default: FALSE)
 #' @param bar_width Bar width (default: 0.8)
@@ -510,7 +521,10 @@ ekio_barplot <- function(
       expand = ggplot2::expansion(mult = c(0, 0.05))
     ) +
     ggplot2::labs(title = title, subtitle = subtitle, caption = caption) +
-    theme_ekio(grid = "y", ticks = "x")
+    theme_ekio(
+      grid = if (horizontal) "x" else "y",
+      ticks = if (horizontal) "y" else "x"
+    )
 }
 
 #' EKIO area plot
@@ -521,8 +535,9 @@ ekio_barplot <- function(
 #' @param data A data frame
 #' @param x X-axis variable (supports data-masking)
 #' @param y Y-axis variable (supports data-masking)
-#' @param fill Fill aesthetic. A color string or a discrete variable. A
-#'   continuous variable is an error: bin it or wrap it in `factor()`.
+#' @param fill Fill aesthetic. A color string, an object that holds one, or a
+#'   discrete variable. A continuous variable is an error: bin it or wrap it in
+#'   `factor()`.
 #' @param palette Character. Palette name for variable mappings.
 #' @param position Character. Stacking method: `"stack"` (default) or
 #'   `"fill"` for proportional areas.
