@@ -108,9 +108,9 @@ Can be one of 'plot' or 'panel'.</p></dd>
 <dt id="arg-background">background<a class="anchor" aria-label="anchor" href="#arg-background"></a></dt>
 <dd><p>Character. Plot and panel background: <code>"offwhite"</code>
 (default, <code>#FBFBF6</code>, a warm white), <code>"white"</code> (<code>#FFFFFF</code>), <code>"cold"</code>
-(<code>#F6F7F8</code>), or <code>"transparent"</code>. A hex code such as <code>"#F0EAD6"</code> is also
-accepted, though only the named surfaces are checked for contrast
-against the brand scales.</p></dd>
+(<code>#F6F7F8</code>), <code>"card"</code> (<code>#FFFFFC</code>, for plots inside dashboard cards), or
+<code>"transparent"</code>. A hex code such as <code>"#F0EAD6"</code> is also accepted, though
+only the named surfaces are checked for contrast against the brand scales.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -120,6 +120,17 @@ against the brand scales.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A ggplot2 theme object</p>
+    </div>
+    <div class="section level2">
+    <h2 id="fonts">Fonts<a class="anchor" aria-label="anchor" href="#fonts"></a></h2>
+
+
+<p>Without Lora or Lato installed, the theme falls back to the <code>"serif"</code> and
+<code>"sans"</code> families. Set the options <code>ekioplot.font_title</code> and
+<code>ekioplot.font_text</code> to change the default families for a session.</p>
+<p>The default PDF device cannot draw installed fonts such as Lora and fails
+with "invalid font type". Save PDF files with
+<code>ggplot2::ggsave("plot.pdf", device = cairo_pdf)</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

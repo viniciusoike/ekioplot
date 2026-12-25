@@ -5,11 +5,16 @@ Apply qualitative palettes to discrete/categorical data.
 ## Usage
 
 ``` r
-scale_color_ekio_d(palette = "full", reverse = FALSE, ...)
+scale_color_ekio_d(palette = "full", reverse = FALSE, ..., na.value = "grey50")
 
-scale_colour_ekio_d(palette = "full", reverse = FALSE, ...)
+scale_colour_ekio_d(
+  palette = "full",
+  reverse = FALSE,
+  ...,
+  na.value = "grey50"
+)
 
-scale_fill_ekio_d(palette = "full", reverse = FALSE, ...)
+scale_fill_ekio_d(palette = "full", reverse = FALSE, ..., na.value = "grey50")
 ```
 
 ## Arguments
@@ -28,6 +33,10 @@ scale_fill_ekio_d(palette = "full", reverse = FALSE, ...)
 
   Additional arguments passed to
   [`ggplot2::discrete_scale()`](https://ggplot2.tidyverse.org/reference/discrete_scale.html)
+
+- na.value:
+
+  Color for missing values (default: "grey50").
 
 ## Value
 

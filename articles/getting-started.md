@@ -42,8 +42,9 @@ ggplot(mtcars, aes(wt, mpg)) +
 ### Plot surfaces
 
 [`theme_ekio()`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio.md)
-supports three named surfaces: the default warm off-white, `"white"`,
-and the cool white `"cold"`. You can also supply a hex color.
+supports four named surfaces: the default warm off-white, `"white"`, the
+cool white `"cold"`, and `"card"` for plots inside dashboard cards. You
+can also supply a hex color.
 [`ekio_surface()`](https://viniciusoike.github.io/ekioplot/reference/ekio_surface.md)
 resolves a named surface to its hex code for use elsewhere.
 

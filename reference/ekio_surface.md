@@ -2,9 +2,9 @@
 
 Resolve an EKIO brand surface name to a hex code. `ekio_surface()` takes
 the same vocabulary as `theme_ekio(background = )`: `"offwhite"`
-(`#FBFBF6`), `"white"` (`#FFFFFF`) and `"cold"` (`#F6F7F8`). A hex code
-such as `"#F0EAD6"` is passed through unchanged, and `"transparent"`
-returns `NA_character_` so
+(`#FBFBF6`), `"white"` (`#FFFFFF`), `"cold"` (`#F6F7F8`) and `"card"`
+(`#FFFFFC`). A hex code such as `"#F0EAD6"` is passed through unchanged,
+and `"transparent"` returns `NA_character_` so
 [`ggplot2::element_rect()`](https://ggplot2.tidyverse.org/reference/element.html)
 draws nothing.
 

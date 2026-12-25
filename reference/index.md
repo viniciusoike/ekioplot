@@ -4,7 +4,7 @@
 
 - [`theme_ekio()`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio.md)
   : Apply the EKIO theme to ggplot2 plots
-- [`theme_patchwork()`](https://viniciusoike.github.io/ekioplot/reference/theme_patchwork.md)
+- [`theme_ekio_patchwork()`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio_patchwork.md)
   : Theme for patchwork annotations
 - [`ekio_surface()`](https://viniciusoike.github.io/ekioplot/reference/ekio_surface.md)
   : Brand surfaces

@@ -36,9 +36,9 @@ ekio_barplot(
 
 - fill:
 
-  Fill aesthetic. A color string or a discrete variable. A continuous
-  variable is an error: bin it or wrap it in
-  [`factor()`](https://rdrr.io/r/base/factor.html).
+  Fill aesthetic. A color string, an object that holds one, or a
+  discrete variable. A continuous variable is an error: bin it or wrap
+  it in [`factor()`](https://rdrr.io/r/base/factor.html).
 
 - palette:
 

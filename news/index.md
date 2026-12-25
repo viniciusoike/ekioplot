@@ -25,7 +25,7 @@
 ### New features
 
 - Added
-  [`theme_patchwork()`](https://viniciusoike.github.io/ekioplot/reference/theme_patchwork.md)
+  [`theme_ekio_patchwork()`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio_patchwork.md)
   to style patchwork’s outer background and annotations with the
   plot-level settings from
   [`theme_ekio()`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio.md).
@@ -52,7 +52,9 @@
 - Added the `card`, `nav` and `sunk` interface surfaces and the
   `sunk_text` color to the brand tokens in `inst/ekio-palettes.yaml`.
   Cards sit one step above the offwhite page; light navigation bars and
-  recessed bands sit below it.
+  recessed bands sit below it. `theme_ekio(background = "card")` and
+  `ekio_surface("card")` use the card surface for plots inside dashboard
+  cards.
 
 - Added `theme_ekio(background = "cold")`, the cool white enpaku
   `#F6F7F8`. With `"white"` and `"offwhite"` it gives three surfaces on
@@ -67,7 +69,38 @@
   which resolves a brand surface name or hex code to a single hex code,
   taking the same vocabulary as `theme_ekio(background = )`.
 
+### Bug fixes
+
+- Discrete scales and recipes now draw missing groups in `"grey50"`, as
+  ggplot2 does. They were invisible before. `scale_*_ekio_d()` gained
+  `na.value` to change the color.
+
+- Discrete scales accept a single group with `accent_blue` and
+  `accent_orange`, which gets the accent color.
+
+- `theme_ekio(background = "transparent")` no longer hides geoms that
+  use the default fill, such as
+  [`geom_col()`](https://ggplot2.tidyverse.org/reference/geom_bar.html).
+
+- [`theme_ekio()`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio.md)
+  uses the generic families `"sans"`, `"serif"` and `"mono"` as
+  requested in `font_title` and `font_text`.
+
+- `ekio_barplot(horizontal = TRUE)` draws grid lines on the value axis
+  and the axis line along the categories.
+
+- Recipes accept a color held in a variable, as in `fill = my_color` or
+  `fill = ekio_pal("orange")["500"]`. They drew it as a one-level
+  mapping before.
+
+- [`ekio_histogram()`](https://viniciusoike.github.io/ekioplot/reference/ekio_histogram.md)
+  ignores infinite values when it computes the number of bins.
+
 ### Minor improvements
+
+- [`?theme_ekio`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio.md)
+  documents the font fallback, the font options, and how to save PDF
+  files.
 
 - Added the `brazil_population_forecast` dataset with Brazilian
   population projections by five-year age group from 2025 to 2100.
