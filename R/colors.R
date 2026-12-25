@@ -113,6 +113,18 @@
 .variable_accent_default_n <- 4L
 .variable_accent_max_n <- 6L
 
+# "blue_orange" shipped in 1.1.0. Its arm is purple now, so it was renamed.
+.replace_deprecated_palette <- function(palette) {
+  if (!identical(palette, "blue_orange")) {
+    return(palette)
+  }
+  cli::cli_warn(c(
+    "Palette {.val blue_orange} was deprecated in ekioplot 1.2.0.",
+    "i" = "Use {.val purple_orange} instead."
+  ))
+  return("purple_orange")
+}
+
 # ---- Palette Function ----
 
 #' Get a color palette
@@ -219,6 +231,7 @@ ekio_pal <- function(palette = "full", n = NULL, reverse = FALSE) {
     cli::cli_abort("{.arg reverse} must be {.code TRUE} or {.code FALSE}.")
   }
 
+  palette <- .replace_deprecated_palette(palette)
   if (!.is_user_palette(palette)) {
     available <- .all_palette_names()
     cli::cli_abort(c(

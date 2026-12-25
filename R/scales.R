@@ -114,6 +114,7 @@ scale_fill_ekio_c <- function(palette = "blue", reverse = FALSE, ...) {
 }
 
 .continuous_palette <- function(palette) {
+  palette <- .replace_deprecated_palette(palette)
   seq_pals <- .ekio_palettes$sequential
   div_pals <- .ekio_palettes$diverging
   aca_pals <- .ekio_palettes$academy
