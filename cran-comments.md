@@ -1,14 +1,20 @@
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes
 
-* New submission
-
-This is the first submission of ekioplot to CRAN.
+This is an update from 1.1.0 to 1.2.0.
 
 ## Test environments
 
-* Local: macOS Tahoe 26.5.1, R 4.5.1
+* Local: macOS Tahoe, R 4.5.1
+* GitHub Actions: macOS (release), Windows (release), and Ubuntu (devel,
+  release, and the four previous releases)
+* win-builder: Windows (devel)
+
+## Reverse dependencies
+
+ekioplot has one reverse dependency on CRAN, trendseries (Suggests). We checked
+trendseries 1.7.0 against this version and found no new problems.
 
 ## Method references
 

@@ -504,3 +504,15 @@ test_that("double-bracket extraction is unchanged", {
   expect_identical(ekio_pal("blue")[["700"]], .ekio("blue", 700))
   expect_null(names(ekio_pal("blue")[["700"]]))
 })
+
+test_that("blue_orange still works as a deprecated name for purple_orange", {
+  expect_warning(pal <- ekio_pal("blue_orange"), "purple_orange")
+  expect_equal(pal, ekio_pal("purple_orange"))
+  expect_warning(ekio_pal("blue_orange"), "colors differ")
+
+  expect_warning(scale <- scale_fill_ekio_c("blue_orange"), "purple_orange")
+  expect_equal(
+    scale$palette(c(0, 1)),
+    scale_fill_ekio_c("purple_orange")$palette(c(0, 1))
+  )
+})
