@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ekioplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,16 +51,19 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.2" id="ekioplot-112">ekioplot 1.1.2<a class="anchor" aria-label="anchor" href="#ekioplot-112"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.2.0" id="ekioplot-120">ekioplot 1.2.0<a class="anchor" aria-label="anchor" href="#ekioplot-120"></a></h2>
 <div class="section level3">
-<h3 id="breaking-changes-1-1-2">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-1-2"></a></h3>
-<ul><li><p>Diverging palettes now stop at the lighter shade 600 and use more gradual intermediate steps for better balance in filled graphics. <code>purple_orange</code> replaces <code>blue_orange</code>, while <code>blue_red</code>, <code>teal_orange</code>, and <code>purple_green</code> retain their names with the lighter construction.</p></li>
+<h3 id="breaking-changes-1-2-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-2-0"></a></h3>
+<ul><li><p>Diverging palettes now stop at shade 600 instead of 800 and use more gradual steps, so their ends are lighter in filled graphics.</p></li>
+<li><p><code>purple_orange</code> replaces the <code>blue_orange</code> diverging palette. The old name still works in this release, with a warning. It returns the colors of <code>purple_orange</code>, whose cool arm is purple instead of blue.</p></li>
 <li><p><code>theme_ekio(background = "offwhite")</code> now draws on <code>#FBFBF6</code>, the warm white unohana-iro, rather than <code>#FEFEFE</code>. The old value sat within dE2000 0.2 of pure white, so the two surfaces were indistinguishable. Plots on the default background change appearance, and the pkgdown site already used this color.</p></li>
-<li><p>Shades 200 to 600 of every brand scale shifted by dE2000 2.1 or less. The lightness spine now compresses slightly below shade 500 so that 500 clears WCAG AA for text on the warm and cold surfaces. Shades 100, 700, 800 and 900 are unchanged, and <code>blue.700</code> still pins the brand navy <code>#1E3A5F</code>.</p></li>
+<li><p>Shades 200 to 600 of every brand scale shifted by dE2000 2.1 or less. The lightness spine now compresses slightly below shade 500 so that 500 clears WCAG AA for text on the warm and cold surfaces. Shades 100, 700, 800 and 900 are unchanged, and <code>blue.700</code> still pins the brand navy <code>#1E3A5F</code>. The three <code>gold</code> accents shifted by a similar amount.</p></li>
+<li><p><code>theme_ekio(background = )</code> needs the full surface name. Abbreviations such as <code>"trans"</code> are now an error. <code>"gray"</code> still works but is no longer documented.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-features-1-1-2">New features<a class="anchor" aria-label="anchor" href="#new-features-1-1-2"></a></h3>
+<h3 id="new-features-1-2-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-2-0"></a></h3>
 <ul><li><p>Added <code><a href="../reference/theme_ekio_patchwork.html">theme_ekio_patchwork()</a></code> to style patchwork’s outer background and annotations with the plot-level settings from <code><a href="../reference/theme_ekio.html">theme_ekio()</a></code>.</p></li>
+<li><p>Added the named <code>ekio_brand</code> palette for EKIO identity assets, with five Hokusai-derived colors plus white and black.</p></li>
 <li><p>Added the <code>academy</code> palette group with <code>yoro_blue</code> and <code>yoro_green</code>, two five-step ramps for EKIO Academy tutorials and books. They come from Hokusai’s <em>Yoro Waterfall in Mino Province</em> and are tuned for the cold background. Both work with <code><a href="../reference/ekio_pal.html">ekio_pal()</a></code> and <code>scale_*_ekio_c()</code>.</p></li>
 <li><p>Added the <code>full_light</code> and <code>spectrum_light</code> categorical palettes for filled marks such as bars, boxplots, and areas. <code>full_light</code> lifts the dark colors of <code>full</code> and keeps its order. <code>spectrum_light</code> orders its colors around the color wheel, from blue to purple.</p></li>
 <li><p>Added the <code>purple</code> brand scale, a nine-step ramp on the same lightness spine as the other scales.</p></li>
@@ -69,9 +72,10 @@
 <li><p>Added <code>theme_ekio(background = "cold")</code>, the cool white enpaku <code>#F6F7F8</code>. With <code>"white"</code> and <code>"offwhite"</code> it gives three surfaces on one warm-to-cold axis.</p></li>
 <li><p><code>theme_ekio(background = )</code> now accepts a hex code, so a surface the package does not name is one argument away. Only the named surfaces are checked for contrast against the brand scales.</p></li>
 <li><p>Added <code><a href="../reference/ekio_surface.html">ekio_surface()</a></code>, which resolves a brand surface name or hex code to a single hex code, taking the same vocabulary as <code>theme_ekio(background = )</code>.</p></li>
+<li><p>Added the <code>brazil_population_forecast</code> dataset with Brazilian population projections by five-year age group from 2025 to 2100.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-1-1-2">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-2"></a></h3>
+<h3 id="bug-fixes-1-2-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-2-0"></a></h3>
 <ul><li><p>Discrete scales and recipes now draw missing groups in <code>"grey50"</code>, as ggplot2 does. They were invisible before. <code>scale_*_ekio_d()</code> gained <code>na.value</code> to change the color.</p></li>
 <li><p>Discrete scales accept a single group with <code>accent_blue</code> and <code>accent_orange</code>, which gets the accent color.</p></li>
 <li><p><code>theme_ekio(background = "transparent")</code> no longer hides geoms that use the default fill, such as <code><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col()</a></code>.</p></li>
@@ -81,17 +85,9 @@
 <li><p><code><a href="../reference/ekio_histogram.html">ekio_histogram()</a></code> ignores infinite values when it computes the number of bins.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="minor-improvements-1-1-2">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-1-1-2"></a></h3>
+<h3 id="minor-improvements-1-2-0">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-1-2-0"></a></h3>
 <ul><li><p><code><a href="../reference/theme_ekio.html">?theme_ekio</a></code> documents the font fallback, the font options, and how to save PDF files.</p></li>
-<li><p>Added the <code>brazil_population_forecast</code> dataset with Brazilian population projections by five-year age group from 2025 to 2100.</p></li>
 <li><p>Subsetting a palette now drops its names, so <code>c(ekio_pal("blue")["700"], ekio_pal("orange")["500"])</code> returns an unnamed vector that <code><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">ggplot2::scale_color_manual()</a></code> accepts. <code>scale_*_manual()</code> matches a named vector against the data levels, and shade numbers are never those levels, so hand-built palettes previously needed <code><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname()</a></code>. Whole palettes keep their names, and <code>ekio_pal("blue")["700"]</code> still resolves.</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.1" id="ekioplot-111">ekioplot 1.1.1<a class="anchor" aria-label="anchor" href="#ekioplot-111"></a></h2>
-<div class="section level3">
-<h3 id="new-features-1-1-1">New features<a class="anchor" aria-label="anchor" href="#new-features-1-1-1"></a></h3>
-<ul><li>Added the named <code>ekio_brand</code> palette for EKIO identity assets, with five Hokusai-derived colors plus white and black.</li>
 </ul></div>
 </div>
     <div class="section level2">

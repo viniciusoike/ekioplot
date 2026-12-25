@@ -1,14 +1,15 @@
 # Changelog
 
-## ekioplot 1.1.2
+## ekioplot 1.2.0
 
 ### Breaking changes
 
-- Diverging palettes now stop at the lighter shade 600 and use more
-  gradual intermediate steps for better balance in filled graphics.
-  `purple_orange` replaces `blue_orange`, while `blue_red`,
-  `teal_orange`, and `purple_green` retain their names with the lighter
-  construction.
+- Diverging palettes now stop at shade 600 instead of 800 and use more
+  gradual steps, so their ends are lighter in filled graphics.
+
+- `purple_orange` replaces the `blue_orange` diverging palette. The old
+  name still works in this release, with a warning. It returns the
+  colors of `purple_orange`, whose cool arm is purple instead of blue.
 
 - `theme_ekio(background = "offwhite")` now draws on `#FBFBF6`, the warm
   white unohana-iro, rather than `#FEFEFE`. The old value sat within
@@ -20,7 +21,11 @@
   The lightness spine now compresses slightly below shade 500 so that
   500 clears WCAG AA for text on the warm and cold surfaces. Shades 100,
   700, 800 and 900 are unchanged, and `blue.700` still pins the brand
-  navy `#1E3A5F`.
+  navy `#1E3A5F`. The three `gold` accents shifted by a similar amount.
+
+- `theme_ekio(background = )` needs the full surface name. Abbreviations
+  such as `"trans"` are now an error. `"gray"` still works but is no
+  longer documented.
 
 ### New features
 
@@ -29,6 +34,9 @@
   to style patchwork’s outer background and annotations with the
   plot-level settings from
   [`theme_ekio()`](https://viniciusoike.github.io/ekioplot/reference/theme_ekio.md).
+
+- Added the named `ekio_brand` palette for EKIO identity assets, with
+  five Hokusai-derived colors plus white and black.
 
 - Added the `academy` palette group with `yoro_blue` and `yoro_green`,
   two five-step ramps for EKIO Academy tutorials and books. They come
@@ -69,6 +77,9 @@
   which resolves a brand surface name or hex code to a single hex code,
   taking the same vocabulary as `theme_ekio(background = )`.
 
+- Added the `brazil_population_forecast` dataset with Brazilian
+  population projections by five-year age group from 2025 to 2100.
+
 ### Bug fixes
 
 - Discrete scales and recipes now draw missing groups in `"grey50"`, as
@@ -102,9 +113,6 @@
   documents the font fallback, the font options, and how to save PDF
   files.
 
-- Added the `brazil_population_forecast` dataset with Brazilian
-  population projections by five-year age group from 2025 to 2100.
-
 - Subsetting a palette now drops its names, so
   `c(ekio_pal("blue")["700"], ekio_pal("orange")["500"])` returns an
   unnamed vector that
@@ -114,13 +122,6 @@
   palettes previously needed
   [`unname()`](https://rdrr.io/r/base/unname.html). Whole palettes keep
   their names, and `ekio_pal("blue")["700"]` still resolves.
-
-## ekioplot 1.1.1
-
-### New features
-
-- Added the named `ekio_brand` palette for EKIO identity assets, with
-  five Hokusai-derived colors plus white and black.
 
 ## ekioplot 1.1.0
 
