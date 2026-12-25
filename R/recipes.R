@@ -56,6 +56,12 @@
         )
       }
     )
+    # A color held in a variable is as static as a literal one. An expression
+    # that touches the data stays a mapping, even if its values are colors.
+    uses_data <- any(all.vars(expr) %in% c(names(data), ".data"))
+    if (!uses_data && .is_valid_color(values)) {
+      return(list(type = "static_color", value = as.character(values)))
+    }
     is_continuous <- is.numeric(values) && !is.factor(values)
   }
 
@@ -246,6 +252,7 @@ ekio_histogram <- function(
 
   # Bin calculation
   x_values <- stats::na.omit(rlang::eval_tidy(x_var, data))
+  x_values <- x_values[!is.infinite(x_values)]
   if (is.null(binwidth)) {
     n_bins <- switch(
       as.character(bins),
@@ -510,7 +517,10 @@ ekio_barplot <- function(
       expand = ggplot2::expansion(mult = c(0, 0.05))
     ) +
     ggplot2::labs(title = title, subtitle = subtitle, caption = caption) +
-    theme_ekio(grid = "y", ticks = "x")
+    theme_ekio(
+      grid = if (horizontal) "x" else "y",
+      ticks = if (horizontal) "y" else "x"
+    )
 }
 
 #' EKIO area plot

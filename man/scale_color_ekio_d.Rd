@@ -6,11 +6,16 @@
 \alias{scale_fill_ekio_d}
 \title{Discrete color scale}
 \usage{
-scale_color_ekio_d(palette = "full", reverse = FALSE, ...)
+scale_color_ekio_d(palette = "full", reverse = FALSE, ..., na.value = "grey50")
 
-scale_colour_ekio_d(palette = "full", reverse = FALSE, ...)
+scale_colour_ekio_d(
+  palette = "full",
+  reverse = FALSE,
+  ...,
+  na.value = "grey50"
+)
 
-scale_fill_ekio_d(palette = "full", reverse = FALSE, ...)
+scale_fill_ekio_d(palette = "full", reverse = FALSE, ..., na.value = "grey50")
 }
 \arguments{
 \item{palette}{Character. Palette name (default: "full").
@@ -19,6 +24,8 @@ See \code{\link[=ekio_pal]{ekio_pal()}} for options.}
 \item{reverse}{Logical. If TRUE, reverses the palette order.}
 
 \item{...}{Additional arguments passed to \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}}
+
+\item{na.value}{Color for missing values (default: "grey50").}
 }
 \value{
 A ggplot2 scale object

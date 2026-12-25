@@ -18,9 +18,9 @@ A single hex code, or \code{NA_character_} for \code{"transparent"}.
 \description{
 Resolve an EKIO brand surface name to a hex code. \code{ekio_surface()} takes the
 same vocabulary as \code{theme_ekio(background = )}: \code{"offwhite"} (\verb{#FBFBF6}),
-\code{"white"} (\verb{#FFFFFF}) and \code{"cold"} (\verb{#F6F7F8}). A hex code such as
-\code{"#F0EAD6"} is passed through unchanged, and \code{"transparent"} returns
-\code{NA_character_} so \code{\link[ggplot2:element]{ggplot2::element_rect()}} draws nothing.
+\code{"white"} (\verb{#FFFFFF}), \code{"cold"} (\verb{#F6F7F8}) and \code{"card"} (\verb{#FFFFFC}). A hex
+code such as \code{"#F0EAD6"} is passed through unchanged, and \code{"transparent"}
+returns \code{NA_character_} so \code{\link[ggplot2:element]{ggplot2::element_rect()}} draws nothing.
 }
 \examples{
 ekio_surface("cold")

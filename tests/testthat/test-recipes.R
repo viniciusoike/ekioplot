@@ -314,3 +314,68 @@ test_that("all recipes reject non-data-frame input", {
   expect_error(ekio_barplot(1:10, x, y))
   expect_error(ekio_areaplot(1:10, x, y))
 })
+
+# ---- Colors held in variables ----
+
+test_that("recipes treat a color held in a variable as a static color", {
+  dat <- data.frame(x = c("a", "b"), y = 1:2)
+  fills <- function(p) unique(ggplot2::layer_data(p)$fill)
+
+  my_color <- "orange"
+  expect_equal(fills(ekio_barplot(dat, x, y, fill = my_color)), "orange")
+  expect_equal(
+    fills(ekio_barplot(dat, x, y, fill = ekio_pal("orange")["500"])),
+    as.character(ekio_pal("orange"))[5]
+  )
+
+  wrapper <- function(bar_fill) ekio_barplot(dat, x, y, fill = bar_fill)
+  expect_equal(fills(wrapper("orange")), "orange")
+
+  embraced <- function(bar_fill) ekio_barplot(dat, x, y, fill = {{ bar_fill }})
+  expect_equal(fills(embraced("orange")), "orange")
+})
+
+test_that("a data column wins over a color variable of the same name", {
+  dat <- data.frame(x = "a", y = 1, shade = "red")
+  shade <- "orange"
+  navy <- as.character(ekio_pal("full"))[1]
+
+  expect_equal(
+    ggplot2::layer_data(ekio_barplot(dat, x, y, fill = shade))$fill,
+    navy
+  )
+  expect_equal(
+    ggplot2::layer_data(ekio_barplot(dat, x, y, fill = .data[["shade"]]))$fill,
+    navy
+  )
+})
+
+# ---- Horizontal bars ----
+
+test_that("horizontal bars get grid lines on the value axis", {
+  dat <- data.frame(x = c("a", "b"), y = 1:2)
+  theme <- ekio_barplot(dat, x, y, horizontal = TRUE)$theme
+  is_blank <- function(element) {
+    inherits(ggplot2::calc_element(element, theme), "element_blank")
+  }
+
+  expect_false(is_blank("panel.grid.major.x"))
+  expect_true(is_blank("panel.grid.major.y"))
+  expect_false(is_blank("axis.line.y"))
+  expect_true(is_blank("axis.line.x"))
+})
+
+# ---- Infinite values ----
+
+test_that("ekio_histogram bin methods ignore infinite values", {
+  finite <- data.frame(a = c(1:10, 10, 12))
+  infinite <- rbind(finite, data.frame(a = c(Inf, -Inf)))
+
+  for (method in c("sturges", "FD", "scott")) {
+    expected <- ggplot2::layer_data(ekio_histogram(finite, a, bins = method))
+    actual <- suppressWarnings(
+      ggplot2::layer_data(ekio_histogram(infinite, a, bins = method))
+    )
+    expect_equal(actual$count, expected$count)
+  }
+})

@@ -10,16 +10,18 @@
 #' @seealso [theme_ekio()]
 #' @export
 #' @examples
-#' theme_patchwork(background = "offwhite")
-theme_patchwork <- function(background = "offwhite", ...) {
+#' theme_ekio_patchwork(background = "offwhite")
+theme_ekio_patchwork <- function(background = "offwhite", ...) {
   base <- theme_ekio(background = background, ...)
 
+  # Resolve relative sizes here: patchwork would otherwise apply them to its
+  # own base size and ignore `base_size`
   return(
     ggplot2::theme(
       plot.background = base$plot.background,
-      plot.title = base$plot.title,
-      plot.subtitle = base$plot.subtitle,
-      plot.caption = base$plot.caption,
+      plot.title = ggplot2::calc_element("plot.title", base),
+      plot.subtitle = ggplot2::calc_element("plot.subtitle", base),
+      plot.caption = ggplot2::calc_element("plot.caption", base),
       plot.margin = base$plot.margin
     )
   )

@@ -144,3 +144,20 @@ test_that("surface errors name the argument the caller passed", {
   expect_error(ekio_surface("ivory"), "`surface`")
   expect_error(ekio_surface(list(1)), "`surface`")
 })
+
+test_that("generic font families are used as requested", {
+  theme <- theme_ekio(font_title = "sans", font_text = "mono")
+  expect_equal(ggplot2::calc_element("plot.title", theme)$family, "sans")
+  expect_equal(ggplot2::calc_element("axis.text.x", theme)$family, "mono")
+})
+
+test_that("default geoms stay visible on a transparent background", {
+  dat <- data.frame(x = c("a", "b"), y = 1:2)
+  p <- ggplot2::ggplot(dat, ggplot2::aes(x, y)) +
+    ggplot2::geom_col() +
+    theme_ekio(background = "transparent")
+
+  expect_false(anyNA(ggplot2::layer_data(p)$fill))
+  expect_true(is.na(p$theme$plot.background$fill))
+  expect_true(is.na(p$theme$panel.background$fill))
+})
