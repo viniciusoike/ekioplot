@@ -6,7 +6,8 @@
   steps, so their ends are lighter in filled graphics.
 
 * `purple_orange` replaces the `blue_orange` diverging palette. The old name
-  still works in this release: it returns `purple_orange` with a warning.
+  still works in this release, with a warning. It returns the colors of
+  `purple_orange`, whose cool arm is purple instead of blue.
 
 * `theme_ekio(background = "offwhite")` now draws on `#FBFBF6`, the warm white
   unohana-iro, rather than `#FEFEFE`. The old value sat within dE2000 0.2 of
@@ -16,7 +17,12 @@
 * Shades 200 to 600 of every brand scale shifted by dE2000 2.1 or less. The
   lightness spine now compresses slightly below shade 500 so that 500 clears
   WCAG AA for text on the warm and cold surfaces. Shades 100, 700, 800 and
-  900 are unchanged, and `blue.700` still pins the brand navy `#1E3A5F`.
+  900 are unchanged, and `blue.700` still pins the brand navy `#1E3A5F`. The
+  three `gold` accents shifted by a similar amount.
+
+* `theme_ekio(background = )` needs the full surface name. Abbreviations such
+  as `"trans"` are now an error. `"gray"` still works but is no longer
+  documented.
 
 ## New features
 

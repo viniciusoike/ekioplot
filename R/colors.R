@@ -120,6 +120,7 @@
   }
   cli::cli_warn(c(
     "Palette {.val blue_orange} was deprecated in ekioplot 1.2.0.",
+    "!" = "Its blue arm is now purple, so colors differ from earlier versions.",
     "i" = "Use {.val purple_orange} instead."
   ))
   return("purple_orange")
