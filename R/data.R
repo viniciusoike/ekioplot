@@ -72,7 +72,7 @@
 #' @source United Nations, Department of Economic and Social Affairs,
 #' Population Division (2024). *World Population Prospects 2024, Online
 #' Edition*.
-#' \url{https://www.un.org/development/desa/pd/content/world-population-prospects-2024}
+#' \url{https://population.un.org/wpp/}
 #'
 #' @references United Nations Population Division (2024). *wpp2024: World
 #' Population Prospects 2024*. R package.

@@ -39,7 +39,7 @@ A tibble with 336 rows and 15 variables:
 United Nations, Department of Economic and Social Affairs,
 Population Division (2024). \emph{World Population Prospects 2024, Online
 Edition}.
-\url{https://www.un.org/development/desa/pd/content/world-population-prospects-2024}
+\url{https://population.un.org/wpp/}
 }
 \usage{
 brazil_population_forecast
