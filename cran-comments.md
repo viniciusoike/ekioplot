@@ -14,7 +14,7 @@ This is an update from 1.1.0 to 1.2.0.
 ## Reverse dependencies
 
 ekioplot has one reverse dependency on CRAN, trendseries (Suggests). We checked
-trendseries 1.7.0 against this version and found no new problems.
+trendseries 1.7.0 and 1.8.0 against this version and found no new problems.
 
 ## Method references
 
