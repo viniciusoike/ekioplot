@@ -40,7 +40,7 @@ columns retain the WPP low and high fertility variants. The `ibge_age_group`
 and `age_group` fields are derived by ekioplot. The United Nations does not
 endorse `ekioplot` or this transformed subset.
 
-Source: https://www.un.org/development/desa/pd/content/world-population-prospects-2024
+Source: https://population.un.org/wpp/
 License: https://creativecommons.org/licenses/by/3.0/igo/
 
 
