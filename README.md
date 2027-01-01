@@ -80,6 +80,10 @@ theme_ekio(background = "cold")
 ekio_surface("offwhite")
 ```
 
+If you use this package, give it a star on GitHub.
+
+<a href="https://github.com/viniciusoike/ekioplot"><img src="https://img.shields.io/badge/Star%20on%20GitHub-%E2%98%85-e3b341?style=for-the-badge&logo=github" alt="Star ekioplot on GitHub"></a>
+
 ## Color palettes
 
 ekioplot ships palettes across seven groups, all accessible through a
