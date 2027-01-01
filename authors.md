@@ -10,13 +10,13 @@
 Source:
 [`DESCRIPTION`](https://github.com/viniciusoike/ekioplot/blob/master/DESCRIPTION)
 
-Oike V (2026). *ekioplot: EKIO Visual Identity for 'ggplot2'*. R package
+Oike V (2027). *ekioplot: EKIO Visual Identity for 'ggplot2'*. R package
 version 1.2.0, <https://viniciusoike.github.io/ekioplot/>.
 
     @Manual{,
       title = {ekioplot: EKIO Visual Identity for 'ggplot2'},
       author = {Vinicius Oike},
-      year = {2026},
+      year = {2027},
       note = {R package version 1.2.0},
       url = {https://viniciusoike.github.io/ekioplot/},
     }
